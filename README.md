@@ -1,33 +1,24 @@
-# Windows 11 USB Auto Installer 🪟💿
+# Windows 11 USB Auto Installer
 
 This project generates an `autounattend.xml` answer file for an unattended Windows 11 installation in UEFI mode. The configuration uses Polish regional settings, creates a local administrator account, and erases the selected target disk before installing Windows.
-
-<p align="center">
-  <a href="https://learn.microsoft.com/powershell/"><img src="https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?style=flat-square&logo=powershell&logoColor=white" alt="PowerShell 5.1 or later"></a>
-  <a href="https://www.microsoft.com/software-download/windows11"><img src="https://img.shields.io/badge/Platform-Windows%2011-0078D4?style=flat-square&logo=windows11&logoColor=white" alt="Windows 11"></a>
-  <a href="https://uefi.org/specifications"><img src="https://img.shields.io/badge/Boot-UEFI-4C8CBF?style=flat-square" alt="UEFI boot"></a>
-  <a href="https://rufus.ie/"><img src="https://img.shields.io/badge/Media-Bootable%20USB-2376BC?style=flat-square&logo=usb&logoColor=white" alt="Bootable USB"></a>
-  <a href="https://learn.microsoft.com/windows-hardware/manufacture/desktop/windows-setup-automation-overview?view=windows-11"><img src="https://img.shields.io/badge/Setup-Autounattend%20XML-2D6DB5?style=flat-square&logo=xml&logoColor=white" alt="Unattended Windows Setup XML"></a>
-  <img src="https://img.shields.io/badge/Status-Prototype-f59e0b?style=flat-square" alt="Prototype">
-</p>
 
 > [!CAUTION]
 > The generated answer file sets `WillWipeDisk` to `true`. Windows Setup will erase every partition on the configured disk without asking again. Verify the disk number and test the complete process in a disposable virtual machine before using it on a real computer.
 
 ## Table of Contents
 
-- [Features](#features)
-- [Workflow](#workflow)
-- [Requirements](#requirements)
-- [Quick Start](#quick-start)
-- [Operator Guide](#operator-guide)
-- [Security](#security)
-- [Troubleshooting](#troubleshooting)
-- [Project Structure](#project-structure)
-- [Current Limitations](#current-limitations)
-- [License and Distribution](#license-and-distribution)
+- [Features](#-features)
+- [Workflow](#-workflow)
+- [Requirements](#-requirements)
+- [Quick Start](#-quick-start)
+- [Operator Guide](#-operator-guide)
+- [Security](#-security)
+- [Troubleshooting](#-troubleshooting)
+- [Project Structure](#-project-structure)
+- [Current Limitations](#-current-limitations)
+- [License and Distribution](#-license-and-distribution)
 
-## Features
+## ✨ Features
 
 - Generates an unattended Windows Setup answer file for Windows 11 x64.
 - Configures Polish language, locale, and keyboard settings.
@@ -38,7 +29,7 @@ This project generates an `autounattend.xml` answer file for an unattended Windo
 - Refuses to overwrite an existing output file.
 - Ignores the generated `build/` directory in Git.
 
-## Workflow
+## 🔄 Workflow
 
 1. Prepare a bootable Windows 11 USB drive from an official ISO.
 2. Run `New-AutoInstall.ps1` and provide the target disk ID and Windows image index.
@@ -50,7 +41,7 @@ This project generates an `autounattend.xml` answer file for an unattended Windo
 
 The confirmation in the script only protects answer-file generation. It does not add a confirmation prompt to Windows Setup.
 
-## Requirements
+## 🔧 Requirements
 
 ### Build workstation
 
@@ -74,7 +65,7 @@ dism /Get-WimInfo /WimFile:D:\sources\install.wim
 
 Replace `D:` with the mounted ISO drive letter. If the image uses `install.esd`, use that filename instead.
 
-## Quick Start
+## 🚀 Quick Start
 
 1. Download an official Windows 11 ISO.
 2. Create a bootable USB drive with Rufus. This process erases the USB drive.
@@ -92,7 +83,7 @@ Replace `D:` with the mounted ISO drive letter. If the image uses `install.esd`,
 
 The example values `DiskId 0` and `ImageIndex 6` are not universal. Determine the correct values for the target computer and ISO before generating the answer file.
 
-## Operator Guide
+## 🧰 Operator Guide
 
 ### Disk selection
 
@@ -113,7 +104,7 @@ Identify the target by its capacity and, where possible, disconnect other intern
 
 The script prompts for a local account name and password. The account is added to the local `Administrators` group; it is not the built-in Windows account named `Administrator`. The answer file also configures Polish locale and keyboard settings and the `Central European Standard Time` time zone.
 
-## Security
+## 🔐 Security
 
 - The answer file contains the local account password in plain text because Windows Setup requires it in the unattended configuration.
 - Protect the USB drive and generated file. Do not commit or share `autounattend.xml`.
@@ -122,7 +113,7 @@ The script prompts for a local account name and password. The account is added t
 - Disconnect disks that are not installation targets whenever possible, and verify the selected disk immediately before booting the installer.
 - Test the answer file and disk layout in a disposable VM. Validate the XML with Windows System Image Manager from the Windows ADK before production use.
 
-## Troubleshooting
+## 🧯 Troubleshooting
 
 ### The generated XML selects the wrong Windows edition
 
@@ -143,7 +134,7 @@ Stop before proceeding if setup reports an unexpected disk or partition layout. 
 
 Run the script from PowerShell in the project directory. If Windows blocks script execution, follow your organization's PowerShell execution policy; do not lower machine-wide security settings just to run this generator.
 
-## Project Structure
+## 📁 Project Structure
 
 ```text
 .
@@ -154,7 +145,7 @@ Run the script from PowerShell in the project directory. If Windows blocks scrip
     └── autounattend.xml   # Contains the local account password
 ```
 
-## Current Limitations
+## 🚧 Current Limitations
 
 - The answer file targets one fixed disk ID; it does not identify a disk by model, serial number, or capacity.
 - The selected disk is wiped without a confirmation during Windows Setup.
@@ -164,6 +155,6 @@ Run the script from PowerShell in the project directory. If Windows blocks scrip
 - Windows 11 OOBE behavior and unattended setup support can vary by release and image edition.
 - The XML should be validated with Windows System Image Manager and tested in a virtual machine before real deployment.
 
-## License and Distribution
+## 📄 License and Distribution
 
 No license file is currently included. Add an explicit license before distributing this project outside its owner or organization.
