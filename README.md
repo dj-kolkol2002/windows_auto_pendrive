@@ -1,10 +1,13 @@
-# Windows 11 USB Auto Installer
+# Windows 11 USB Auto Installer 🪟💿
 
 This project generates an `autounattend.xml` answer file for an unattended Windows 11 installation in UEFI mode. The configuration uses Polish regional settings, creates a local administrator account, and erases the selected target disk before installing Windows.
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Windows%2011-0078D4?style=flat-square&logo=windows11&logoColor=white" alt="Windows 11">
-  <img src="https://img.shields.io/badge/Install-UEFI-2563EB?style=flat-square" alt="UEFI installation">
+  <a href="https://learn.microsoft.com/powershell/"><img src="https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?style=flat-square&logo=powershell&logoColor=white" alt="PowerShell 5.1 or later"></a>
+  <a href="https://www.microsoft.com/software-download/windows11"><img src="https://img.shields.io/badge/Platform-Windows%2011-0078D4?style=flat-square&logo=windows11&logoColor=white" alt="Windows 11"></a>
+  <a href="https://uefi.org/specifications"><img src="https://img.shields.io/badge/Boot-UEFI-4C8CBF?style=flat-square" alt="UEFI boot"></a>
+  <a href="https://rufus.ie/"><img src="https://img.shields.io/badge/Media-Bootable%20USB-2376BC?style=flat-square&logo=usb&logoColor=white" alt="Bootable USB"></a>
+  <a href="https://learn.microsoft.com/windows-hardware/manufacture/desktop/windows-setup-automation-overview?view=windows-11"><img src="https://img.shields.io/badge/Setup-Autounattend%20XML-2D6DB5?style=flat-square&logo=xml&logoColor=white" alt="Unattended Windows Setup XML"></a>
   <img src="https://img.shields.io/badge/Status-Prototype-f59e0b?style=flat-square" alt="Prototype">
 </p>
 
